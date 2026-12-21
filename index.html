@@ -233,10 +233,10 @@ function renderTodo(){
   const all=items.filter(i=>i.statut==="À voir"),l=todoList(),pfs=[...new Set(all.map(i=>i.plateforme).filter(Boolean))].sort(),filt=TF.type||TF.pf||TF.dur||TF.tag;
   const op=(a,v)=>a.map(x=>`<option value="${esc(x[0])}" ${x[0]===v?"selected":""}>${esc(x[1])}</option>`).join("");
   const keep=["tn","tt","tp","td"].map(k=>[k,$("#"+k)?$("#"+k).value:null]),fo=document.activeElement?document.activeElement.id:"";main.innerHTML=(pick?`<div class="pick"><span>Ce soir :</span><b>${esc(pick.nom)}</b><button class="btn" data-act="seen" data-id="${esc(pick.id)}">J’ai vu</button></div>`:"")+
-  `<div class="bar"><input id="tn" placeholder="Un titre à voir…" style="flex:1;min-width:180px"><select id="tt"><option>Film</option><option>Série TV</option></select><select id="tp">${PFS.map(p=>`<option>${esc(p)}</option>`).join("")}</select><input id="td" type="number" min="0" step="5" placeholder="min" title="Durée en minutes (durée totale pour une série, facultatif)" style="width:90px"><button class="btn pri" data-act="todoadd">Ajouter</button></div>
+  `<div class="bar"><input id="tn" placeholder="Un titre à voir…" style="flex:1;min-width:180px"><select id="tt"><option>Film</option><option>Série TV</option></select><select id="tp"><option value="">Plateforme</option>${PFS.map(p=>`<option>${esc(p)}</option>`).join("")}</select><input id="td" type="number" min="0" step="5" placeholder="min" title="Durée en minutes (durée totale pour une série, facultatif)" style="width:90px"><button class="btn pri" data-act="todoadd">Ajouter</button></div>
   <div class="panel" style="padding:12px 14px"><div class="bar" style="margin:0;align-items:center"><span class="mu">Tirer parmi :</span><select id="ft">${op([["","Films et séries"],["Film","Films"],["Série TV","Séries"]],TF.type)}</select><select id="fp">${op([["","Toutes plateformes"]].concat(pfs.map(p=>[p,p])),TF.pf)}</select><select id="fd">${op([["","Toute durée"],["90","1h30 max"],["120","2h max"]],TF.dur)}</select>${tagCounts(all).length?`<select id="fg">${op([["","Tous les tags"]].concat(tagCounts(all).map(t=>[t[0],t[0]])),TF.tag)}</select>`:""}<button class="btn pri" data-act="rnd" ${l.length?"":"disabled"} style="margin-left:auto">🎲 Au hasard</button></div></div>`+
   `<div class="mu" style="margin-bottom:10px">${l.length} titre${l.length>1?"s":""}${filt?" correspondent aux filtres":" à voir"}</div>`+
-  (l.length?l.map(i=>`<div class="row"><div class="t" data-act="card" data-id="${esc(i.id)}" style="cursor:pointer"><b>${esc(i.nom)}</b><span class="mu">${esc(i.type)} · ${esc(i.plateforme)}${i.duree?" · "+esc(i.duree)+" min":""}${(i.tags||[]).length?" · "+esc(i.tags.join(", ")):""}</span></div><button class="btn" data-act="seen" data-id="${esc(i.id)}">J’ai vu</button><button class="btn dng" data-act="del" data-id="${esc(i.id)}" title="Retirer">✕</button></div>`).join(""):`<div class="empty">${all.length?"Aucun titre ne correspond. Le filtre de durée écarte les titres sans durée renseignée.":"Ta liste est vide. Ajoute ce que tu veux regarder."}</div>`);
+  (l.length?l.map(i=>`<div class="row"><div class="t" data-act="card" data-id="${esc(i.id)}" style="cursor:pointer"><b>${esc(i.nom)}</b><span class="mu">${esc(i.type)}${i.plateforme?" · "+esc(i.plateforme):""}${i.duree?" · "+esc(i.duree)+" min":""}${(i.tags||[]).length?" · "+esc(i.tags.join(", ")):""}</span></div><button class="btn" data-act="seen" data-id="${esc(i.id)}">J’ai vu</button><button class="btn dng" data-act="del" data-id="${esc(i.id)}" title="Retirer">✕</button></div>`).join(""):`<div class="empty">${all.length?"Aucun titre ne correspond. Le filtre de durée écarte les titres sans durée renseignée.":"Ta liste est vide. Ajoute ce que tu veux regarder."}</div>`);
   keep.forEach(([k,v])=>{if(v!=null&&v!==""&&$("#"+k))$("#"+k).value=v});if(fo==="tn"||fo==="td")$("#"+fo).focus();$("#tn").onkeydown=e=>{if(e.key==="Enter")todoAdd()};
   [["ft","type"],["fp","pf"],["fd","dur"],["fg","tag"]].forEach(([id,k])=>{if($("#"+id))$("#"+id).onchange=e=>{TF[k]=e.target.value;pick=null;renderTodo()}});
 }
@@ -257,6 +257,7 @@ function durHtml(done){
   <div class="panel"><h3>Répartition du temps</h3><div class="split"><span style="width:${pct}%"></span></div><div class="hb" style="justify-content:space-between"><em style="color:var(--ac)">Films · ${pct} %</em><em style="color:var(--teal)">Séries · ${100-pct} %</em></div></div>
   <div class="panel"><h3>Temps par plateforme</h3>${pr.map(x=>`<div class="hb"><i>${esc(x[0])}</i><span style="width:${Math.max(2,x[1]/mx*70)}%"></span><em>${fmtM(x[1])}</em></div>`).join("")}<p class="mu" style="margin:10px 0 0">Le plus long : ${esc(lg.nom)} (${fmtM(lg.duree)}). Durée renseignée pour ${dd.length} titre${dd.length>1?"s":""} vu${dd.length>1?"s":""} sur ${done.length}.</p></div>`;
 }
+function pfChips(cur){const seen={},all=[],c=String(cur||"").trim().toLowerCase();[...PFS,...items.map(i=>i.plateforme).filter(Boolean)].forEach(p=>{const k=p.toLowerCase();if(!seen[k]){seen[k]=1;all.push(p)}});return all.map(p=>`<button type="button" class="tgc ${p.toLowerCase()===c?"on":""}" data-act="pfc" data-p="${esc(p)}">${esc(p)}</button>`).join("")}
 const tgLabel=(a,open)=>"🏷 "+(a.length?"Tags · "+a.join(", "):"Ajouter des tags")+" "+(open?"▴":"▾");
 function tgSync(){const b=$("#tgb");if(b)b.textContent=tgLabel(parseTags($("#f_tags").value),!$("#tgbox").hidden)}
 const DEFTAGS=["Action","Aventure","Animation","Comédie","Drame","Fantastique","Horreur","Policier","Romance","Science-fiction","Thriller","Documentaire","Noël","En famille","Classique"];
@@ -318,18 +319,18 @@ function renderStats(){
   <div class="panel"><h3>Top 5</h3>${top.map(i=>`<div class="hb"><i style="width:40px;color:var(--ac)">${esc(i.note)}</i><b style="font-weight:500">${esc(i.nom)}</b></div>`).join("")||'<span class="mu">Pas encore de notes.</span>'}</div>`;
 }
 function openModal(id,over){
-  const ex=items.find(x=>x.id===id),it=Object.assign({nom:"",type:"Film",statut:"Terminé",note:null,plateforme:"Netflix",avis:"",date:""},ex||{},over||{});
+  const ex=items.find(x=>x.id===id),it=Object.assign({nom:"",type:"Film",statut:"Terminé",note:null,plateforme:"",avis:"",date:""},ex||{},over||{});
   const opt=(a,v)=>a.map(x=>`<option ${x===v?"selected":""}>${esc(x)}</option>`).join("");
   modal.innerHTML=`<div class="dlg"><div style="display:grid;grid-template-columns:84px minmax(0,1fr);gap:10px"><label>Emoji<input id="f_em" data-act="pk" autocomplete="off" value="${esc(it.emoji||"")}" placeholder="🎬" style="text-align:center;font-size:22px"></label><label>Titre<input id="f_nom" value="${esc(it.nom)}"></label></div><div id="pk" hidden></div>
   <div class="pstr"><div class="pv">${PS(it)?`<img src="${PS(it)}" alt="">`:"🎞\ufe0f"}</div><div class="pc"><button class="btn" data-act="pup" ${ASSETS?"":"hidden"}>Choisir une affiche…</button><button class="btn dng" data-act="prm" ${PS(it)?"":"hidden"}>Retirer l’affiche</button><span class="mu" id="pmsg">${ASSETS?"Recadrée automatiquement en 600 × 840.":"L’ajout d’affiche est réservé aux éditeurs."}</span></div></div>
   <div class="two"><label>Type<select id="f_type">${opt(["Film","Série TV"],it.type)}</select></label><label>Statut<select id="f_st">${opt(ST,it.statut)}</select></label></div>
   <div class="two"><label>Note sur 10<input id="f_note" type="number" min="0" max="10" step="0.5" value="${it.note==null?"":esc(it.note)}"></label><label>Terminé le<input id="f_date" type="date" value="${esc(it.date)}"></label></div>
-  <label>Plateforme<input id="f_pf" list="pfl" value="${esc(it.plateforme)}"><datalist id="pfl">${PFS.map(p=>`<option value="${esc(p)}">`).join("")}</datalist></label>
+  <label>Plateforme<input id="f_pf" value="${esc(it.plateforme)}" placeholder="Choisir ci-dessous ou saisir…" autocomplete="off"></label><div class="tp" id="pfpick">${pfChips(it.plateforme)}</div>
   <label id="durw"><span id="durl">Durée (min)</span><input id="f_dur" type="number" min="0" step="5" value="${it.duree==null?"":esc(it.duree)}"></label>
   <button type="button" class="tgt" id="tgb" data-act="tgt">${esc(tgLabel(it.tags||[],false))}</button><div id="tgbox" hidden><label>Tags (séparés par des virgules)<input id="f_tags" value="${esc((it.tags||[]).join(", "))}" placeholder="Horreur, En famille…" autocomplete="off"></label><div class="tp" id="tagpick">${tagChips(it.tags||[])}</div></div>
   <label>Avis<textarea id="f_avis" rows="4">${esc(it.avis)}</textarea></label>
   <div class="acts">${ex?'<button class="btn dng" data-act="rm" style="margin-right:auto">Supprimer</button>':""}<button class="btn" data-act="close">Annuler</button><button class="btn pri" data-act="save">Enregistrer</button></div></div>`;
-  modal.hidden=false;$("#f_type").onchange=togType;togType();$("#f_tags").oninput=()=>{$("#tagpick").innerHTML=tagChips(parseTags($("#f_tags").value));tgSync()};modal.dataset.id=ex?ex.id:"";modal.dataset.ts=ex?ex.ts||0:Date.now();modal.dataset.poster=PS(it)?it.poster:"";
+  modal.hidden=false;$("#f_type").onchange=togType;togType();$("#f_pf").oninput=()=>{$("#pfpick").innerHTML=pfChips($("#f_pf").value)};$("#f_tags").oninput=()=>{$("#tagpick").innerHTML=tagChips(parseTags($("#f_tags").value));tgSync()};modal.dataset.id=ex?ex.id:"";modal.dataset.ts=ex?ex.ts||0:Date.now();modal.dataset.poster=PS(it)?it.poster:"";
   setTimeout(()=>$(ex&&it.statut!=="À voir"?"#f_avis":"#f_nom").focus(),30);
 }
 function saveModal(){
@@ -370,6 +371,7 @@ document.addEventListener("click",e=>{
   else if(a==="save")saveModal();
   else if(a==="pk")togglePk();
   else if(a==="cv")togCv();
+  else if(a==="pfc"){const f=$("#f_pf"),p=b.dataset.p;f.value=f.value.trim().toLowerCase()===p.toLowerCase()?"":p;$("#pfpick").innerHTML=pfChips(f.value)}
   else if(a==="tgt"){const bx=$("#tgbox");bx.hidden=!bx.hidden;tgSync();if(!bx.hidden)$("#f_tags").focus()}
   else if(a==="pup")$("#pfile").click();
   else if(a==="prm"){modal.dataset.poster="";$(".pv").textContent="🎞\ufe0f";b.hidden=true;$("#pmsg").textContent="Affiche retirée : pense à enregistrer."}
