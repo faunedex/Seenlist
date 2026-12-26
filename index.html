@@ -143,8 +143,40 @@ nav button{white-space:nowrap}
 body.nosel{user-select:none;-webkit-user-select:none;cursor:grabbing}
 .tvbar{display:flex;align-items:center;gap:8px;margin:0 0 10px}.tvbar>.mu:first-child{flex:1}.tvh{font-size:12px}.tvbar .chip{padding:6px 12px;min-height:36px}
 .card .seenb{position:absolute;top:8px;right:8px;z-index:4;width:32px;height:32px;border-radius:50%;border:0;background:rgba(10,4,20,.68);color:#fff;font-size:15px;line-height:1;cursor:pointer;transition:background .2s}.card .seenb:hover{background:var(--hi);color:#111}
+.msw{display:inline-flex;gap:3px;margin-left:12px;padding:3px;border:1.5px solid var(--ac);border-radius:99px;background:var(--sf);vertical-align:middle}
+.msw button{display:inline-flex;align-items:center;gap:6px;border:0;background:none;border-radius:99px;padding:6px 13px 6px 10px;min-height:38px;font:700 13px "DM Sans",system-ui,sans-serif;letter-spacing:0;color:var(--mu);cursor:pointer;transition:background .2s,color .2s}
+.msw button .mi{font-size:18px;line-height:1}
+.msw button.on{background:linear-gradient(90deg,var(--g1),var(--g2));color:var(--on)}
+@media (hover:hover){.msw button:not(.on):hover{background:var(--sf2);color:var(--tx)}}
+.msw.new{animation:mdbp 2.2s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.msw.new{animation:none}}
+@media (max-width:520px){.msw{margin-left:8px}.msw button:not(.on) .mt{display:none}.msw button{padding:6px 10px}}
+#padfx{position:fixed;inset:0;z-index:80;overflow:hidden;pointer-events:none}
+#padfx .pbg{position:absolute;inset:0;background:radial-gradient(circle at 50% 55%,#2b1055 0%,#0b0714 72%);animation:pbg 1.85s both}
+@keyframes pbg{0%{opacity:0}14%{opacity:1}54%{opacity:1}100%{opacity:0}}
+#padfx .pad{position:absolute;left:50%;top:50%;width:min(92vw,820px);transform:translate(-50%,-50%);animation:padin 1.85s both}
+#padfx .pad svg{width:100%;height:auto;display:block;filter:drop-shadow(0 3vh 5vh rgba(0,0,0,.55))}
+@keyframes padin{0%{transform:translate(-50%,-30%) scale(.5) rotate(-10deg);opacity:0;animation-timing-function:cubic-bezier(.2,.9,.3,1.2)}16%{transform:translate(-50%,-50%) scale(1) rotate(0);opacity:1}52%{transform:translate(-50%,-50%) scale(1.03);opacity:1;animation-timing-function:cubic-bezier(.6,0,.9,.4)}100%{transform:translate(-50%,-50%) scale(3.4);opacity:0}}
+#padfx svg *{transform-box:fill-box;transform-origin:center}
+#padfx .pbody{fill:#1c1c24;stroke:#f4f4f4;stroke-width:5}
+#padfx .pbump{fill:#2c2c36;stroke:#f4f4f4;stroke-width:4}
+#padfx .dpad rect{fill:#0e0e12;stroke:#bdbdbd;stroke-width:3}
+#padfx .stk{fill:#0e0e12;stroke:#9a9a9a;stroke-width:4}#padfx .stk2{fill:#2a2a34;stroke:#777;stroke-width:3;animation:wig .7s ease-in-out .3s both}
+#padfx .mid{fill:#0e0e12;stroke:#bdbdbd;stroke-width:2}
+#padfx .bA,#padfx .bB,#padfx .bX,#padfx .bY{stroke:#0e0e12;stroke-width:3}
+#padfx .bA{fill:#43d17a;color:#43d17a;animation:ppress .2s ease-in-out .44s both}
+#padfx .bB{fill:#ff4d5e;color:#ff4d5e;animation:ppress .2s ease-in-out .56s both}
+#padfx .bX{fill:#3b82f6;color:#3b82f6;animation:ppress .2s ease-in-out .68s both}
+#padfx .bY{fill:#ffd23c;color:#ffd23c;animation:ppress .2s ease-in-out .8s both}
+#padfx .dpad{animation:ppress .24s ease-in-out .32s both}
+#padfx .start{color:#fff;animation:ppress .26s ease-in-out .92s both}
+@keyframes ppress{0%,100%{transform:scale(1);filter:none}50%{transform:scale(.78);filter:brightness(1.7) drop-shadow(0 0 7px currentColor)}}
+@keyframes wig{0%,100%{transform:translate(0,0)}25%{transform:translate(-5px,3px)}75%{transform:translate(5px,-3px)}}
+#padfx .flash{position:absolute;inset:0;background:#fff;opacity:0;animation:pfl 1.85s both}
+@keyframes pfl{0%,49%{opacity:0}52%{opacity:.65}68%,100%{opacity:0}}
+.msw button span{color:inherit}
 </style></head><body>
-<header><h1><span id="ttl">Seen <span>List</span></span><button class="mdb" id="mdb" data-act="mode" aria-label="Passer aux livres" title="Passer aux livres"><span class="mi">📚</span><span class="mt">Mode livres</span><span class="ma" aria-hidden="true">←</span></button></h1>
+<header><h1><span id="ttl">Seen <span>List</span></span><span class="msw" id="msw" role="group" aria-label="Changer de mode"><button type="button" data-act="mode" data-m="film" title="Films et séries"><span class="mi">🎬</span><span class="mt">Films</span></button><button type="button" data-act="mode" data-m="book" title="Livres"><span class="mi">📚</span><span class="mt">Livres</span></button><button type="button" data-act="mode" data-m="game" title="Jeux vidéo"><span class="mi">🎮</span><span class="mt">Jeux</span></button></span></h1>
 <nav><button data-act="tab" data-v="lib">Bibliothèque</button><button data-act="tab" data-v="todo">À voir</button><button data-act="tab" data-v="stats">Stats</button><button data-act="tab" data-v="year">Bilan</button></nav>
 <button class="btn pri" data-act="add">+ Ajouter</button><button class="btn" id="thm" data-act="thm" aria-label="Changer de thème" title="Changer de thème">🎨</button></header>
 <main id="main"></main><div id="modal" hidden></div>
@@ -165,10 +197,10 @@ const nc=n=>n==null?"":n>=8?"hi":n>=6?"mid":"lo";
 const strip=i=>({nom:i.nom,type:i.type,statut:i.statut,note:i.note==null?null:i.note,plateforme:i.plateforme||"",avis:i.avis||"",date:i.date||"",ts:i.ts||0,emoji:i.emoji||"",duree:i.duree==null?null:i.duree,tags:Array.isArray(i.tags)?i.tags:[],poster:typeof i.poster==="string"?i.poster:"",ord:typeof i.ord==="number"&&isFinite(i.ord)?i.ord:null,revu:i.revu>0?Math.floor(i.revu):0});
 function toast(m){const t=$("#toast");t.textContent=m;t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>t.hidden=true,2500)}
 const PLAT=!!(window.claude&&window.claude.use),POSTERS={};
-const MODES={film:{col:"items"},book:{col:"books"}};
-const LSK={items:"seenlist.items.v1",books:"seenlist.books.v1"};
-let MODE="film";try{if(localStorage.getItem("seenlist.mode")==="book")MODE="book"}catch(e){}
-const DATA={film:[],book:[]},READY={film:false,book:false};
+const MODES={film:{col:"items"},book:{col:"books"},game:{col:"games"}};
+const LSK={items:"seenlist.items.v1",books:"seenlist.books.v1",games:"seenlist.games.v1"};
+let MODE="film";try{const sm=localStorage.getItem("seenlist.mode");if(sm==="book"||sm==="game")MODE=sm}catch(e){}
+const DATA={film:[],book:[],game:[]},READY={film:false,book:false,game:false};
 items=DATA[MODE];
 let IDBH=null,PENDP={};
 const idbReq=r=>new Promise((res,rej)=>{r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
@@ -177,7 +209,7 @@ async function idbPut(k,blob){const d=await idbOpen();await idbReq(d.transaction
 async function idbAll(){const d=await idbOpen(),s=d.transaction("posters").objectStore("posters"),rk=s.getAllKeys(),rv=s.getAll(),ks=await idbReq(rk),vs=await idbReq(rv);return ks.map((k,i)=>[k,vs[i]])}
 const blobToUrl=b=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=()=>rej(r.error);r.readAsDataURL(b)});
 const LOCAL_ASSETS={upload:async blob=>{const id="u:"+Date.now().toString(36)+Math.random().toString(36).slice(2,8);await idbPut(id,blob);POSTERS[id]=URL.createObjectURL(blob);return{id,url:POSTERS[id]}}};
-const store={maps:{items:{},books:{}},ls:{items:[],books:[]}};
+const store={maps:{items:{},books:{},games:{}},ls:{items:[],books:[],games:[]}};
 function lsLoad(c){try{const t=localStorage.getItem(LSK[c]);return t===null?null:JSON.parse(t)}catch(e){return null}}
 function lsSave(c){try{localStorage.setItem(LSK[c],JSON.stringify(store.maps[c]))}catch(e){toast("Enregistrement impossible : stockage du navigateur plein ou bloqué")}}
 function lsEmit(c){const docs=Object.entries(store.maps[c]).map(([id,d])=>({id,data:()=>d}));store.ls[c].forEach(cb=>cb({metadata:{fromCache:false},empty:!docs.length,docs}))}
@@ -191,10 +223,10 @@ async function init(){
   if(PLAT){try{db=await window.claude.use("db")}catch(e){db=null}try{ASSETS=await window.claude.use("assets")}catch(e){ASSETS=null}}
   if(!PLAT||!db){
     try{(await idbAll()).forEach(([k,b])=>{POSTERS[k]=URL.createObjectURL(b)});ASSETS=LOCAL_ASSETS}catch(e){if(!PLAT)ASSETS=null}
-    ["items","books"].forEach(c=>{const m=lsLoad(c);if(m===null){store.maps[c]={};lsSave(c)}else store.maps[c]=m});
+    ["items","books","games"].forEach(c=>{const m=lsLoad(c);if(m===null){store.maps[c]={};lsSave(c)}else store.maps[c]=m});
     db=localDb;
   }
-  subscribe("film");subscribe("book");
+  subscribe("film");subscribe("book");subscribe("game");
 }
 
 async function put(it){
@@ -214,15 +246,14 @@ async function saveFile(name,data){
   }catch(e){toast(e&&e.code==="declined"?"Export annulé":"Export impossible");return false}
 }
 async function doExport(){
-  const q=v=>'"'+String(v==null?"":v).replace(/"/g,'""')+'"',b=MODE==="book";
-  const head=b?"Titre,Type,Statut,Note sur 10,Auteur,Avis,Terminé le,Emoji,Pages,Tags":"Nom,Type,Statut,Note sur 10,Plateforme,Avis,Terminé le,Emoji,Durée (min),Tags,Revu";
-  const csv="\ufeff"+[head].concat(items.map(i=>[i.nom,i.type,i.statut,i.note,i.plateforme,i.avis,i.date,i.emoji,i.duree,(i.tags||[]).join(" | ")].concat(b?[]:[i.revu||0]).map(q).join(","))).join("\r\n");
-  saveFile(b?"read-list.csv":"seen-list.csv",csv);
+  const U=T(),q=v=>'"'+String(v==null?"":v).replace(/"/g,'""')+'"';
+  const csv="\ufeff"+[U.csvHead].concat(items.map(i=>[i.nom,i.type,i.statut,i.note,i.plateforme,i.avis,i.date,i.emoji,i.duree,(i.tags||[]).join(" | ")].concat(MODE==="film"?[i.revu||0]:[]).map(q).join(","))).join("\r\n");
+  saveFile(U.csvName,csv);
 }
 async function doExportJson(){
-  const mk=a=>a.map(i=>({id:i.id,...strip(i)})),fl=mk(DATA.film),bl=mk(DATA.book),posters={};
-  try{const blobs=Object.fromEntries(await idbAll());for(const i of fl.concat(bl)){if(/^u:/.test(i.poster)&&blobs[i.poster]&&!posters[i.poster])posters[i.poster]=await blobToUrl(blobs[i.poster])}}catch(e){}
-  const data=JSON.stringify({app:"seen-list",version:3,exported:new Date().toISOString(),items:fl,books:bl,posters},null,1);
+  const mk=a=>a.map(i=>({id:i.id,...strip(i)})),fl=mk(DATA.film),bl=mk(DATA.book),gl=mk(DATA.game),posters={};
+  try{const blobs=Object.fromEntries(await idbAll());for(const i of fl.concat(bl,gl)){if(/^u:/.test(i.poster)&&blobs[i.poster]&&!posters[i.poster])posters[i.poster]=await blobToUrl(blobs[i.poster])}}catch(e){}
+  const data=JSON.stringify({app:"seen-list",version:4,exported:new Date().toISOString(),items:fl,books:bl,games:gl,posters},null,1);
   if(await saveFile("seen-list-sauvegarde-"+new Date().toISOString().slice(0,10)+".json",data)){sv("vt_backup",new Date().toISOString());if($("#bk"))$("#bk").textContent=bkText()}
 }
 const cleanItem=(o,m)=>{
@@ -235,21 +266,20 @@ function onImpFile(e){
   const f=e.target.files[0];e.target.value="";if(!f)return;
   const r=new FileReader();r.onerror=()=>toast("Lecture du fichier impossible");
   r.onload=()=>{try{
-    const j=JSON.parse(r.result),rf=Array.isArray(j)?j:j.items,rb=!Array.isArray(j)&&Array.isArray(j.books)?j.books:[];
-    if(!Array.isArray(rf)&&!rb.length)throw 0;
-    const lf=(rf||[]).map(x=>cleanItem(x,"film")).filter(Boolean),lb=rb.map(x=>cleanItem(x,"book")).filter(Boolean);
-    if(!lf.length&&!lb.length)throw 0;
-    const ef=new Set(DATA.film.map(i=>i.id)),eb=new Set(DATA.book.map(i=>i.id));
-    const dup=lf.filter(i=>ef.has(i.id)).length+lb.filter(i=>eb.has(i.id)).length,tot=lf.length+lb.length,nw=tot-dup;
-    PEND={film:lf,book:lb};PENDP=!Array.isArray(j)&&j.posters&&typeof j.posters==="object"?j.posters:{};
-    modal.innerHTML=`<div class="dlg"><h3 style="margin:0">Importer une sauvegarde</h3><p style="margin:0">${lf.length} film${lf.length>1?"s":""}/série${lf.length>1?"s":""} et ${lb.length} livre${lb.length>1?"s":""} trouvé${tot>1?"s":""} : ${nw} nouveau${nw>1?"x":""}, ${dup} déjà présent${dup>1?"s":""} (même identifiant).</p><div class="acts" style="flex-wrap:wrap"><button class="btn" data-act="close">Annuler</button><button class="btn" data-act="impnew">Ajouter les nouveaux</button><button class="btn pri" data-act="impall">Tout importer (remplace les doublons)</button></div></div>`;
+    const j=JSON.parse(r.result),arr=Array.isArray(j),rf=arr?j:j.items,rb=!arr&&Array.isArray(j.books)?j.books:[],rg=!arr&&Array.isArray(j.games)?j.games:[];
+    if(!Array.isArray(rf)&&!rb.length&&!rg.length)throw 0;
+    const lf=(rf||[]).map(x=>cleanItem(x,"film")).filter(Boolean),lb=rb.map(x=>cleanItem(x,"book")).filter(Boolean),lg=rg.map(x=>cleanItem(x,"game")).filter(Boolean);
+    const tot=lf.length+lb.length+lg.length;if(!tot)throw 0;
+    const dup=[["film",lf],["book",lb],["game",lg]].reduce((s,[m,l])=>{const ex=new Set(DATA[m].map(i=>i.id));return s+l.filter(i=>ex.has(i.id)).length},0),nw=tot-dup;
+    PEND={film:lf,book:lb,game:lg};PENDP=!arr&&j.posters&&typeof j.posters==="object"?j.posters:{};
+    modal.innerHTML=`<div class="dlg"><h3 style="margin:0">Importer une sauvegarde</h3><p style="margin:0">${lf.length} film${lf.length>1?"s":""}/série${lf.length>1?"s":""}, ${lb.length} livre${lb.length>1?"s":""} et ${lg.length} jeu${lg.length>1?"x":""} trouvé${tot>1?"s":""} : ${nw} nouveau${nw>1?"x":""}, ${dup} déjà présent${dup>1?"s":""} (même identifiant).</p><div class="acts" style="flex-wrap:wrap"><button class="btn" data-act="close">Annuler</button><button class="btn" data-act="impnew">Ajouter les nouveaux</button><button class="btn pri" data-act="impall">Tout importer (remplace les doublons)</button></div></div>`;
     modal.hidden=false;
   }catch(x){toast("Fichier non reconnu : choisis une sauvegarde JSON de Seen List")}};
   r.readAsText(f);
 }
 async function runImport(all){
-  const P=PEND||{film:[],book:[]},pp=PENDP||{},jobs=[];let total=0;PEND=null;PENDP={};modal.hidden=true;
-  for(const m of ["film","book"]){
+  const P=PEND||{film:[],book:[],game:[]},pp=PENDP||{},jobs=[];let total=0;PEND=null;PENDP={};modal.hidden=true;
+  for(const m of ["film","book","game"]){
     const ex=new Set(DATA[m].map(i=>i.id)),l=(P[m]||[]).filter(i=>all||!ex.has(i.id));
     for(const i of l){if(/^u:/.test(i.poster)&&!POSTERS[i.poster]){const du=pp[i.poster];if(typeof du==="string"&&du.startsWith("data:image/")){try{const bl=await (await fetch(du)).blob();await idbPut(i.poster,bl);POSTERS[i.poster]=URL.createObjectURL(bl)}catch(e){i.poster=""}}else i.poster=""}}
     l.forEach(i=>{const k=DATA[m].findIndex(x=>x.id===i.id);if(k<0)DATA[m].push(i);else DATA[m][k]=i});
@@ -281,7 +311,7 @@ function drawGrid(){
   g.innerHTML=l.length?l.map((i,k)=>LV==="list"
     ?`<div class="li${TN(i)?" rt s-"+TN(i):""}" data-act="card" data-id="${esc(i.id)}" style="animation-delay:${Math.min(k,20)*10}ms">${PS(i)?`<img class="lp" loading="lazy" decoding="async" alt="" src="${PS(i)}">`:`<span class="le ${i.emoji?"":"no"}">${esc(i.emoji||NOE())}</span>`}<span class="lt"><b>${esc(i.nom)}</b><span class="mu">${esc(i.type)}${sub(i)?" · "+esc(sub(i)):""}${(i.tags||[]).length?" · "+esc(i.tags.join(", ")):""}</span></span>${rv(i)}${badge(i)}</div>`
     :`<button class="card${PS(i)?" hp":""}${TN(i)?" rt s-"+TN(i):""}" data-act="card" data-id="${esc(i.id)}" title="${esc(i.nom)}" aria-label="${esc(i.nom)}" style="--h:${hue(i.nom)};animation-delay:${Math.min(k,20)*15}ms"><span class="tg">${esc(i.type)}</span>${badge(i)}${rv(i)}${PS(i)?`<img class="pi" loading="lazy" decoding="async" alt="" src="${PS(i)}">`:i.emoji?`<span class="em">${esc(i.emoji)}</span>`:""}<span class="ti">${esc(i.nom)}</span><span class="sub">${esc(sub(i))}</span></button>`).join(""):`<div class="empty">Aucun résultat.</div>`;
-  $("#cnt").textContent=l.length+" "+T().unit+(l.length>1?"s":"");
+  $("#cnt").textContent=l.length+" "+(l.length>1?T().unitP:T().unit);
 }
 function render(){
   document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.v===view));
@@ -310,16 +340,16 @@ let TV="list";try{TV=localStorage.getItem("seenlist.tview")==="grid"?"grid":"lis
 const eo=i=>i.ord!=null?i.ord:-(i.ts||0);
 function todoList(){return items.filter(i=>i.statut==="À voir"&&(!TF.type||i.type===TF.type)&&(!TF.pf||i.plateforme===TF.pf)&&(!TF.dur||(i.duree!=null&&i.duree<=+TF.dur))&&(!TF.tag||(i.tags||[]).includes(TF.tag))).sort((a,b)=>eo(a)-eo(b))}
 function renderTodo(){
-  const U=T(),bk=MODE==="book",all=items.filter(i=>i.statut==="À voir"),l=todoList(),pfs=[...new Set(all.map(i=>i.plateforme).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"fr")),filt=TF.type||TF.pf||TF.dur||TF.tag;
+  const U=T(),bk=MODE!=="film",all=items.filter(i=>i.statut==="À voir"),l=todoList(),pfs=[...new Set(all.map(i=>i.plateforme).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"fr")),filt=TF.type||TF.pf||TF.dur||TF.tag;
   const op=(a,v)=>a.map(x=>`<option value="${esc(x[0])}" ${x[0]===v?"selected":""}>${esc(x[1])}</option>`).join("");
   const keep=["tn","tt","tp","td"].map(k=>[k,$("#"+k)?$("#"+k).value:null]),fo=document.activeElement?document.activeElement.id:"";
-  const agentCtl=bk?`<input id="tp" list="aul" placeholder="Auteur" autocomplete="off" style="width:150px"><datalist id="aul">${pfs.map(p=>`<option value="${esc(p)}">`).join("")}</datalist>`:`<select id="tp"><option value="">Plateforme</option>${PFS.map(p=>`<option>${esc(p)}</option>`).join("")}</select>`;
+  const agentCtl=bk?`<input id="tp" list="aul" placeholder="${U.agent}" autocomplete="off" style="width:150px"><datalist id="aul">${pfs.map(p=>`<option value="${esc(p)}">`).join("")}</datalist>`:`<select id="tp"><option value="">Plateforme</option>${PFS.map(p=>`<option>${esc(p)}</option>`).join("")}</select>`;
   const sub=i=>[i.plateforme,i.duree?i.duree+U.durSfx:""].filter(Boolean).join(" · ");
   const blocks=TV==="grid"?l.map((i,k)=>`<div class="card tb rt s-n${PS(i)?" hp":""}" data-tb="1" data-act="card" data-id="${esc(i.id)}" role="button" tabindex="0" title="${esc(i.nom)}" aria-label="${esc(i.nom)}" style="--h:${hue(i.nom)};animation-delay:${Math.min(k,20)*15}ms"><span class="tg">${esc(i.type)}</span><button class="seenb" data-act="seen" data-id="${esc(i.id)}" title="${U.seenBtn}" aria-label="${U.seenBtn} : ${esc(i.nom)}">✓</button>${PS(i)?`<img class="pi" loading="lazy" decoding="async" alt="" draggable="false" src="${PS(i)}">`:`<span class="em">${esc(i.emoji||NOE())}</span>`}<span class="ti">${esc(i.nom)}</span><span class="sub">${esc(sub(i))}</span></div>`).join(""):l.map(i=>`<div class="row tb" data-tb="1" data-id="${esc(i.id)}"><div class="t" data-act="card" data-id="${esc(i.id)}" style="cursor:pointer"><b>${esc(i.nom)}</b><span class="mu">${esc(i.type)}${i.plateforme?" · "+esc(i.plateforme):""}${i.duree?" · "+esc(i.duree)+U.durSfx:""}${(i.tags||[]).length?" · "+esc(i.tags.join(", ")):""}</span></div><button class="btn" data-act="seen" data-id="${esc(i.id)}">${U.seenBtn}</button><button class="btn dng" data-act="del" data-id="${esc(i.id)}" title="Retirer">✕</button></div>`).join("");
   main.innerHTML=(pick?`<div class="pick"><span>${U.pickLead}</span><b>${esc(pick.nom)}</b><button class="btn" data-act="seen" data-id="${esc(pick.id)}">${U.seenBtn}</button></div>`:"")+
-  `<div class="bar"><input id="tn" placeholder="${U.todoPh}" style="flex:1;min-width:180px"><select id="tt">${U.types.map(t=>`<option>${esc(t)}</option>`).join("")}</select>${agentCtl}<input id="td" type="number" min="0" step="${bk?1:5}" placeholder="${U.durPh}" title="${U.durTitle}" style="width:90px"><button class="btn pri" data-act="todoadd">Ajouter</button></div>
+  `<div class="bar"><input id="tn" placeholder="${U.todoPh}" style="flex:1;min-width:180px"><select id="tt">${U.types.map(t=>`<option>${esc(t)}</option>`).join("")}</select>${agentCtl}<input id="td" type="number" min="0" step="${U.step}" placeholder="${U.durPh}" title="${U.durTitle}" style="width:90px"><button class="btn pri" data-act="todoadd">Ajouter</button></div>
   <div class="panel" style="padding:12px 14px"><div class="bar" style="margin:0;align-items:center"><span class="mu">Tirer parmi :</span><select id="ft">${op([["",U.typeAll]].concat(U.typeChips.slice(1)),TF.type)}</select><select id="fp">${op([["",U.agents]].concat(pfs.map(p=>[p,p])),TF.pf)}</select><select id="fd">${op(U.durOpts,TF.dur)}</select>${tagCounts(all).length?`<select id="fg">${op([["","Tous les tags"]].concat(tagCounts(all).map(t=>[t[0],t[0]])),TF.tag)}</select>`:""}<button class="btn pri" data-act="rnd" ${l.length?"":"disabled"} style="margin-left:auto">🎲 Au hasard</button></div></div>`+
-  `<div class="tvbar"><span class="mu">${l.length} ${U.unit}${l.length>1?"s":""}${filt?" correspondent aux filtres":" "+U.todoWord}</span>${l.length>1?`<span class="mu tvh">Glisse un bloc pour le déplacer</span>`:""}<button class="chip ${TV==="grid"?"on":""}" data-act="tv" data-v="grid" title="Affiches et emojis" aria-label="Affichage en blocs">▦</button><button class="chip ${TV==="list"?"on":""}" data-act="tv" data-v="list" title="Liste" aria-label="Affichage en liste">☰</button></div>`+
+  `<div class="tvbar"><span class="mu">${l.length} ${l.length>1?U.unitP:U.unit}${filt?(l.length>1?" correspondent":" correspond")+" aux filtres":" "+U.todoWord}</span>${l.length>1?`<span class="mu tvh">Glisse un bloc pour le déplacer</span>`:""}<button class="chip ${TV==="grid"?"on":""}" data-act="tv" data-v="grid" title="Affiches et emojis" aria-label="Affichage en blocs">▦</button><button class="chip ${TV==="list"?"on":""}" data-act="tv" data-v="list" title="Liste" aria-label="Affichage en liste">☰</button></div>`+
   (l.length?`<div id="tl" class="${TV==="grid"?"grid":"tlist"}">${blocks}</div>`:`<div class="empty">${all.length?U.todoFilt:U.todoEmpty}</div>`);
   keep.forEach(([k,v])=>{if(v!=null&&v!==""&&$("#"+k))$("#"+k).value=v});if(fo==="tn"||fo==="td"||fo==="tp")$("#"+fo).focus();$("#tn").onkeydown=e=>{if(e.key==="Enter")todoAdd()};
   [["ft","type"],["fp","pf"],["fd","dur"],["fg","tag"]].forEach(([id,k])=>{if($("#"+id))$("#"+id).onchange=e=>{TF[k]=e.target.value;pick=null;renderTodo()}});
@@ -329,7 +359,7 @@ function todoAdd(){
   const n=$("#tn").value.trim();if(!n){toast("Écris d’abord un titre");$("#tn").focus();return}const d=$("#td").value;$("#tn").value="";$("#td").value="";
   put({id:"i"+Date.now().toString(36)+Math.random().toString(36).slice(2,5),nom:n,type:$("#tt").value,statut:"À voir",note:null,plateforme:$("#tp").value.trim(),avis:"",date:"",ts:Date.now(),duree:d?+d:null});toast("Ajouté à ta liste : "+n);if($("#tn"))$("#tn").focus();
 }
-function togType(){$("#durl").textContent=MODE==="book"?"Nombre de pages":$("#f_type").value==="Série TV"?"Durée totale (min)":"Durée (min)"}
+function togType(){$("#durl").textContent=MODE==="film"?($("#f_type").value==="Série TV"?"Durée totale (min)":"Durée (min)"):T().durLbl}
 const fmtM=m=>{m=Math.round(m||0);const h=Math.floor(m/60),r=m%60;return h>=48?Math.floor(h/24)+" j "+(h%24)+" h":h+" h"+(r?" "+String(r).padStart(2,"0"):"")};
 function durHtml(done){
   const dd=done.filter(i=>i.duree>0),F=dd.filter(i=>i.type==="Film"),S=dd.filter(i=>i.type!=="Film");
@@ -342,19 +372,21 @@ function durHtml(done){
   <div class="panel"><h3>Répartition du temps</h3><div class="split"><span style="width:${pct}%"></span></div><div class="hb" style="justify-content:space-between"><em style="color:var(--ac)">Films · ${pct} %</em><em style="color:var(--teal)">Séries · ${100-pct} %</em></div></div>
   <div class="panel"><h3>Temps par plateforme</h3>${pr.map(x=>`<div class="hb"><i>${esc(x[0])}</i><span style="width:${Math.max(2,x[1]/mx*70)}%"></span><em>${fmtM(x[1])}</em></div>`).join("")}<p class="mu" style="margin:10px 0 0">Le plus long : ${esc(lg.nom)} (${fmtM(lg.duree)}). Durée renseignée pour ${dd.length} titre${dd.length>1?"s":""} vu${dd.length>1?"s":""} sur ${done.length}.</p></div>`;
 }
-function pfChips(cur){const seen={},all=[],c=String(cur||"").trim().toLowerCase();let src;if(MODE==="book"){const k={};items.forEach(i=>{if(i.plateforme)k[i.plateforme]=(k[i.plateforme]||0)+1});src=Object.entries(k).sort((x,y)=>y[1]-x[1]).slice(0,12).map(x=>x[0])}else src=[...PFS,...items.map(i=>i.plateforme).filter(Boolean)];src.forEach(p=>{const k=p.toLowerCase();if(!seen[k]){seen[k]=1;all.push(p)}});return all.map(p=>`<button type="button" class="tgc ${p.toLowerCase()===c?"on":""}" data-act="pfc" data-p="${esc(p)}">${esc(p)}</button>`).join("")}
+function pfChips(cur){const seen={},all=[],c=String(cur||"").trim().toLowerCase();let src;if(MODE!=="film"){const k={};items.forEach(i=>{if(i.plateforme)k[i.plateforme]=(k[i.plateforme]||0)+1});src=Object.entries(k).sort((x,y)=>y[1]-x[1]).slice(0,12).map(x=>x[0])}else src=[...PFS,...items.map(i=>i.plateforme).filter(Boolean)];src.forEach(p=>{const k=p.toLowerCase();if(!seen[k]){seen[k]=1;all.push(p)}});return all.map(p=>`<button type="button" class="tgc ${p.toLowerCase()===c?"on":""}" data-act="pfc" data-p="${esc(p)}">${esc(p)}</button>`).join("")}
 const tgLabel=(a,open)=>"🏷 "+(a.length?"Tags · "+a.join(", "):"Ajouter des tags")+" "+(open?"▴":"▾");
 function tgSync(){const b=$("#tgb");if(b)b.textContent=tgLabel(parseTags($("#f_tags").value),!$("#tgbox").hidden)}
 const DEFTAGS=["Action","Aventure","Animation","Comédie","Drame","Fantastique","Horreur","Policier","Romance","Science-fiction","Thriller","Documentaire","Noël","En famille","Classique"];
+const DEFTAGS_G=["RPG","Action","Aventure","FPS","Plateforme","Stratégie","Simulation","Sport","Course","Combat","Puzzle","Horreur","Indé","Coop","Monde ouvert"];
+const DEFSEL=()=>({film:DEFTAGS,book:DEFTAGS_B,game:DEFTAGS_G})[MODE];
 const DEFTAGS_B=["Roman","Policier","Thriller","Science-fiction","Fantasy","Romance","Historique","Biographie","Jeunesse","Classique","BD","Manga","Poésie","Développement personnel","Documentaire"];
 function tagCounts(arr){const c={};(arr||items).forEach(i=>(i.tags||[]).forEach(t=>{c[t]=(c[t]||0)+1}));return Object.entries(c).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],"fr"))}
 const parseTags=v=>{const s={},o=[];String(v||"").split(",").map(x=>x.trim()).filter(Boolean).forEach(x=>{const k=x.toLowerCase();if(!s[k]){s[k]=1;o.push(x)}});return o};
-function tagChips(cur){const seen={},all=[];[...(MODE==="book"?DEFTAGS_B:DEFTAGS),...tagCounts().map(t=>t[0]),...cur].forEach(t=>{const k=t.toLowerCase();if(!seen[k]){seen[k]=1;all.push(t)}});return all.map(t=>`<button type="button" class="tgc ${cur.some(x=>x.toLowerCase()===t.toLowerCase())?"on":""}" data-act="tg" data-t="${esc(t)}">${esc(t)}</button>`).join("")}
+function tagChips(cur){const seen={},all=[];[...DEFSEL(),...tagCounts().map(t=>t[0]),...cur].forEach(t=>{const k=t.toLowerCase();if(!seen[k]){seen[k]=1;all.push(t)}});return all.map(t=>`<button type="button" class="tgc ${cur.some(x=>x.toLowerCase()===t.toLowerCase())?"on":""}" data-act="tg" data-t="${esc(t)}">${esc(t)}</button>`).join("")}
 function tagHtml(done){const c=tagCounts(done);if(!c.length)return "";const mx=Math.max(...c.map(x=>x[1]));return `<div class="panel"><h3>Tags</h3>${c.slice(0,10).map(x=>`<div class="hb"><i>${esc(x[0])}</i><span style="width:${Math.max(2,x[1]/mx*70)}%"></span><em>${x[1]}</em></div>`).join("")}</div>`}
 let BY=null;
 const MOIS=["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"],MC=["jan","fév","mar","avr","mai","juin","juil","août","sep","oct","nov","déc"];
 function renderYear(){
-  const U=T(),bk=MODE==="book",pl=(n,w)=>w+(n>1?"s":"");
+  const U=T(),k=U.kind,pl=(n,w)=>w+(n>1?"s":""),pu=n=>n>1?U.unitP:U.unit;
   const ok=i=>i.statut==="Terminé"&&/^\d{4}/.test(i.date||""),dated=items.filter(ok),undated=items.filter(i=>i.statut==="Terminé"&&!ok(i)).length;
   const years=[...new Set(dated.map(i=>i.date.slice(0,4)))].sort().reverse();
   if(!years.length){main.innerHTML=`<div class="empty">${U.noYear}</div>`;return}
@@ -363,18 +395,19 @@ function renderYear(){
   const avg=rated.length?(rated.reduce((s,i)=>s+i.note,0)/rated.length).toFixed(1):"–";
   const time=y.reduce((s,i)=>s+(i.duree>0?i.duree:0),0),withDur=y.filter(i=>i.duree>0).length;
   const yo=y.filter(i=>i.date.length===4).length,mo=Array(12).fill(0);y.forEach(i=>{if(i.date.length>=7)mo[+i.date.slice(5,7)-1]++});const mx=Math.max(1,...mo),bm=mo.indexOf(Math.max(...mo));
-  const pf={};y.forEach(i=>{const k=i.plateforme||"Autre";pf[k]=(pf[k]||0)+1});const tp=Object.entries(pf).sort((a,b)=>b[1]-a[1])[0];
+  const pf={};y.forEach(i=>{const q=i.plateforme||"Autre";pf[q]=(pf[q]||0)+1});const tp=Object.entries(pf).sort((a,b)=>b[1]-a[1])[0];
   const top=[...rated].sort((a,b)=>b.note-a.note||(b.date||"").localeCompare(a.date||"")).slice(0,5);
-  const meas=n=>bk?n.toLocaleString("fr-FR")+" pages":fmtM(n);
+  const meas=n=>k==="film"?fmtM(n):nfm(n)+U.mUnit;
   const tg=tagCounts(y)[0],lg=y.filter(i=>i.duree>0).sort((a,b)=>b.duree-a.duree)[0],hi=rated.filter(i=>i.note>=8).length;
-  const typeLine=bk?U.types.map(t=>[t,y.filter(i=>i.type===t).length]).filter(x=>x[1]).map(x=>x[1]+" "+(x[1]>1?U.typeChips.find(c=>c[0]===x[0])[1]:x[0]).toLowerCase()).join(" · "):`${films} film${films>1?"s":""} · ${sr} série${sr>1?"s":""}`;
-  const facts=[tp?`${U.agent} n°1 : <b>${esc(tp[0])}</b> (${tp[1]} ${pl(tp[1],U.unit)})`:"",Math.max(...mo)>0?`Meilleur mois : <b>${MOIS[bm]}</b> (${mo[bm]} ${pl(mo[bm],U.unit)})`:"",tg?`Tag le plus fréquent : <b>${esc(tg[0])}</b> (${tg[1]})`:"",lg?`Le plus long : <b>${esc(lg.nom)}</b> (${meas(lg.duree)})`:"",hi?`${hi} ${pl(hi,U.unit)} noté${hi>1?"s":""} 8 ou plus`:""].filter(Boolean);
+  const tname=x=>k==="game"?x[0]:(x[1]>1?U.typeChips.find(c=>c[0]===x[0])[1]:x[0]).toLowerCase();
+  const typeLine=k==="film"?`${films} film${films>1?"s":""} · ${sr} série${sr>1?"s":""}`:U.types.map(t=>[t,y.filter(i=>i.type===t).length]).filter(x=>x[1]).map(x=>x[1]+" "+tname(x)).join(" · ");
+  const facts=[tp?`${U.agent} n°1 : <b>${esc(tp[0])}</b> (${tp[1]} ${pu(tp[1])})`:"",Math.max(...mo)>0?`Meilleur mois : <b>${MOIS[bm]}</b> (${mo[bm]} ${pu(mo[bm])})`:"",tg?`Tag le plus fréquent : <b>${esc(tg[0])}</b> (${tg[1]})`:"",lg?`Le plus long : <b>${esc(lg.nom)}</b> (${meas(lg.duree)})`:"",hi?`${hi} ${pu(hi)} noté${hi>1?"s":""} 8 ou plus`:""].filter(Boolean);
   main.innerHTML=`<div class="bar" style="align-items:center"><select id="yr">${years.map(v=>`<option ${v===BY?"selected":""}>${v}</option>`).join("")}</select></div>
-  <div class="hero"><span>Ton année</span><b class="yr">${BY}</b><div class="hk"><div><b>${y.length}</b>${pl(y.length,U.unit)} ${pl(y.length,U.doneW)}</div><div><b>${time?(bk?time.toLocaleString("fr-FR"):fmtM(time)):"–"}</b>${bk?"pages lues":"de visionnage"}</div><div><b>${avg}</b>note moyenne</div></div><p>${typeLine}</p></div>
-  <div class="panel"><h3>${bk?"Livres":"Titres"} par mois</h3><div class="mc">${mo.map((n,k)=>`<div><span>${n||""}</span><i style="height:${Math.max(3,n/mx*90)}px"></i>${MC[k]}</div>`).join("")}</div></div>
+  <div class="hero"><span>Ton année</span><b class="yr">${BY}</b><div class="hk"><div><b>${y.length}</b>${pu(y.length)} ${pl(y.length,U.doneW)}</div><div><b>${time?(k==="film"?fmtM(time):nfm(time)):"–"}</b>${k==="film"?"de visionnage":U.kMeas}</div><div><b>${avg}</b>note moyenne</div></div><p>${typeLine}</p></div>
+  <div class="panel"><h3>${U.perMonth}</h3><div class="mc">${mo.map((n,q)=>`<div><span>${n||""}</span><i style="height:${Math.max(3,n/mx*90)}px"></i>${MC[q]}</div>`).join("")}</div></div>
   <div class="panel"><h3>Top 5 de l’année</h3>${top.length?top.map(i=>`<div class="hb"><i style="width:40px;color:var(--ac)">${esc(i.note)}</i><b style="font-weight:500">${esc(i.emoji||"")} ${esc(i.nom)}</b></div>`).join(""):'<span class="mu">Pas encore de notes cette année.</span>'}</div>
   <div class="panel"><h3>En bref</h3>${facts.map(f=>`<p style="margin:6px 0">${f}</p>`).join("")}</div>
-  <p class="mu">${yo?`${yo} ${pl(yo,U.unit)} sans mois précis ne ${yo>1?"figurent":"figure"} pas dans le graphique mensuel. `:""}${withDur<y.length?`${bk?"Nombre de pages renseigné":"Durée renseignée"} pour ${withDur} ${pl(withDur,U.unit)} sur ${y.length}. `:""}${undated?`${undated} ${pl(undated,U.unit)} ${pl(undated,U.doneW)} sans date ne ${undated>1?"sont":"est"} pas compté${undated>1?"s":""}.`:""}</p>`;
+  <p class="mu">${yo?`${yo} ${pu(yo)} sans mois précis ne ${yo>1?"figurent":"figure"} pas dans le graphique mensuel. `:""}${withDur<y.length?`${U.measNote} pour ${withDur} ${pu(withDur)} sur ${y.length}. `:""}${undated?`${undated} ${pu(undated)} ${pl(undated,U.doneW)} sans date ne ${undated>1?"sont":"est"} pas compté${undated>1?"s":""}.`:""}</p>`;
   $("#yr").onchange=e=>{BY=e.target.value;renderYear()};
 }
 async function toPoster(file){
@@ -398,7 +431,7 @@ function cvCalc(){cvT=Math.round((parseFloat($("#cvh").value)||0)*60+(parseFloat
 function togCv(){const p=$("#cvp"),f=$("#cvfab");p.hidden=!p.hidden;f.setAttribute("aria-expanded",String(!p.hidden));f.textContent=p.hidden?"⏱":"✕";if(!p.hidden)$("#cvh").focus()}
 function cvUse(){const f=$("#f_dur");if(modal.hidden||!f){toast("Ouvre une fiche pour y mettre la durée");return}if(!cvT){toast("Saisis d’abord une durée");return}f.value=cvT;toast("Durée de la fiche : "+cvT+" min")}
 function renderStats(){
-  if(MODE==="book")return renderStatsBook();
+  if(MODE!=="film")return renderStatsAlt();
   const done=items.filter(i=>i.statut==="Terminé"),r=done.filter(i=>i.note!=null);
   const avg=r.length?(r.reduce((s,i)=>s+i.note,0)/r.length).toFixed(1):"–";const dur=durHtml(done);
   const dist=Array(10).fill(0);r.forEach(i=>dist[Math.min(9,Math.max(0,Math.round(i.note)-1))]++);
@@ -410,17 +443,18 @@ function renderStats(){
   <div class="panel"><h3>Plateformes</h3>${bars(Object.entries(pf).sort((a,b)=>b[1]-a[1]),Math.max(0,...Object.values(pf)))}</div>
   <div class="panel"><h3>Top 5</h3>${top.map(i=>`<div class="hb"><i style="width:40px;color:var(--ac)">${esc(i.note)}</i><b style="font-weight:500">${esc(i.nom)}</b></div>`).join("")||'<span class="mu">Pas encore de notes.</span>'}</div>`;
 }
-function renderStatsBook(){
-  const done=items.filter(i=>i.statut==="Terminé"),r=done.filter(i=>i.note!=null),pg=done.filter(i=>i.duree>0),sum=a=>a.reduce((s,i)=>s+i.duree,0),tot=sum(pg),nf=n=>n.toLocaleString("fr-FR");
+const nfm=n=>MODE==="game"?(Math.round(n*10)/10).toLocaleString("fr-FR"):Math.round(n).toLocaleString("fr-FR");
+function renderStatsAlt(){
+  const U=T(),nf=nfm,done=items.filter(i=>i.statut==="Terminé"),r=done.filter(i=>i.note!=null),pg=done.filter(i=>i.duree>0),sum=a=>a.reduce((s,i)=>s+i.duree,0),tot=sum(pg);
   const avg=r.length?(r.reduce((s,i)=>s+i.note,0)/r.length).toFixed(1):"–",todo=items.filter(i=>i.statut==="À voir"),todoP=sum(todo.filter(i=>i.duree>0));
   const dist=Array(10).fill(0);r.forEach(i=>dist[Math.min(9,Math.max(0,Math.round(i.note)-1))]++);
   const bars=(rows,max,fmt)=>rows.map(x=>`<div class="hb"><i>${esc(x[0])}</i><span style="width:${Math.max(2,x[1]/Math.max(max,1)*70)}%"></span><em>${fmt?fmt(x[1]):x[1]}</em></div>`).join("");
   const byT={};pg.forEach(i=>{byT[i.type]=(byT[i.type]||0)+i.duree});const tr=Object.entries(byT).sort((a,b)=>b[1]-a[1]);
-  const cA={};done.forEach(i=>{const k=i.plateforme||"Auteur inconnu";cA[k]=(cA[k]||0)+1});const ac=Object.entries(cA).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],"fr")).slice(0,8);
+  const cA={};done.forEach(i=>{const k=i.plateforme||U.agent+" inconnu";cA[k]=(cA[k]||0)+1});const ac=Object.entries(cA).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],"fr")).slice(0,8);
   const lg=[...pg].sort((a,b)=>b.duree-a.duree)[0],top=[...r].sort((a,b)=>b.note-a.note).slice(0,5);
-  main.innerHTML=`<div class="stats"><div class="kpi"><b>${done.length}</b>lus</div><div class="kpi"><b>${avg}</b>note moyenne</div><div class="kpi"><b>${tot?nf(tot):"–"}</b>pages lues</div><div class="kpi"><b>${pg.length?nf(Math.round(tot/pg.length)):"–"}</b>pages par livre</div><div class="kpi"><b>${todo.length}</b>à lire${todoP?" · "+nf(todoP)+" p.":""}</div></div>
-  ${tr.length?`<div class="panel"><h3>Pages par type</h3>${bars(tr,tr[0][1],nf)}<p class="mu" style="margin:10px 0 0">Le plus long : ${esc(lg.nom)} (${nf(lg.duree)} pages). Nombre de pages renseigné pour ${pg.length} livre${pg.length>1?"s":""} lu${pg.length>1?"s":""} sur ${done.length}.</p></div>`:`<div class="panel"><h3>Pages lues</h3><p class="mu">Renseigne le nombre de pages dans les fiches pour voir tes statistiques de lecture.</p></div>`}
-  ${ac.length?`<div class="panel"><h3>Auteurs les plus lus</h3>${bars(ac,ac[0][1])}</div>`:""}${tagHtml(done)}
+  main.innerHTML=`<div class="stats"><div class="kpi"><b>${done.length}</b>${U.sDone}</div><div class="kpi"><b>${avg}</b>note moyenne</div><div class="kpi"><b>${tot?nf(tot):"–"}</b>${U.sMeas}</div><div class="kpi"><b>${pg.length?nf(tot/pg.length):"–"}</b>${U.sAvg}</div><div class="kpi"><b>${todo.length}</b>${U.sTodo}${todoP?" · "+nf(todoP)+U.mShort:""}</div></div>
+  ${tr.length?`<div class="panel"><h3>${U.sByType}</h3>${bars(tr,tr[0][1],nf)}<p class="mu" style="margin:10px 0 0">Le plus long : ${esc(lg.nom)} (${nf(lg.duree)}${U.mUnit}). ${U.measNote} pour ${pg.length} ${pg.length>1?U.unitP:U.unit} sur ${done.length}.</p></div>`:`<div class="panel"><h3>${U.sMeas.charAt(0).toUpperCase()+U.sMeas.slice(1)}</h3><p class="mu">${U.sNone}</p></div>`}
+  ${ac.length?`<div class="panel"><h3>${U.sAgents}</h3>${bars(ac,ac[0][1])}</div>`:""}${tagHtml(done)}
   <div class="panel"><h3>Répartition des notes</h3>${bars(dist.map((n,k)=>[String(k+1),n]),Math.max(...dist))}</div>
   <div class="panel"><h3>Top 5</h3>${top.map(i=>`<div class="hb"><i style="width:40px;color:var(--ac)">${esc(i.note)}</i><b style="font-weight:500">${esc(i.nom)}</b></div>`).join("")||'<span class="mu">Pas encore de notes.</span>'}</div>`;
 }
@@ -429,11 +463,11 @@ function openModal(id,over){
   const opt=(a,v)=>a.map(x=>`<option ${x===v?"selected":""}>${esc(x)}</option>`).join("");
   modal.innerHTML=`<div class="dlg"><div style="display:grid;grid-template-columns:84px minmax(0,1fr);gap:10px"><label>Emoji<input id="f_em" data-act="pk" autocomplete="off" value="${esc(it.emoji||"")}" placeholder="${T().emojiPh}" style="text-align:center;font-size:22px"></label><label>Titre<input id="f_nom" value="${esc(it.nom)}"></label></div><div id="pk" hidden></div>
   <div class="pstr"><div class="pv">${PS(it)?`<img src="${PS(it)}" alt="">`:NOE()}</div><div class="pc"><button class="btn" data-act="pup" ${ASSETS?"":"hidden"}>${T().posterPick}</button><button class="btn dng" data-act="prm" ${PS(it)?"":"hidden"}>${T().posterRm}</button><span class="mu" id="pmsg">${ASSETS?"Recadrée automatiquement en 600 × 840.":T().posterRO}</span></div></div>
-  <div class="two"><label>Type<select id="f_type">${opt(T().types,it.type)}</select></label><label>Statut<select id="f_st">${ST.map(x=>`<option value="${esc(x)}" ${x===it.statut?"selected":""}>${esc(x==="À voir"?T().todoTab:x)}</option>`).join("")}</select></label></div>
+  <div class="two"><label>${T().typeLbl}<select id="f_type">${opt(T().types,it.type)}</select></label><label>Statut<select id="f_st">${ST.map(x=>`<option value="${esc(x)}" ${x===it.statut?"selected":""}>${esc(x==="À voir"?T().todoTab:x)}</option>`).join("")}</select></label></div>
   <div class="two"><label>Note sur 10<input id="f_note" type="number" min="0" max="10" step="0.5" value="${it.note==null?"":esc(it.note)}"></label><label>Terminé le<input id="f_date" type="date" value="${/^\d{4}$/.test(it.date||"")?"":esc(it.date)}" ${/^\d{4}$/.test(it.date||"")?"hidden":""}><input id="f_year" type="number" min="1000" max="2999" step="1" placeholder="Année" value="${/^\d{4}$/.test(it.date||"")?esc(it.date):""}" ${/^\d{4}$/.test(it.date||"")?"":"hidden"}><button type="button" class="tgt" id="ymode" data-act="ymode">${/^\d{4}$/.test(it.date||"")?"Date précise":"Année seulement"}</button></label></div>
   ${MODE==="film"?`<div class="rvr"><span>🔁 Revu : <b id="rvn">${rvTxt(it.revu)}</b></span><button type="button" class="btn" data-act="rvp">+1 revu</button><button type="button" class="btn" data-act="rvm" aria-label="Retirer un revisionnage" title="Retirer un revisionnage">−1</button></div>`:""}
   <label>${T().agent}<input id="f_pf" value="${esc(it.plateforme)}" placeholder="${T().pfPh}" autocomplete="off"></label><div class="tp" id="pfpick">${pfChips(it.plateforme)}</div>
-  <label id="durw"><span id="durl">Durée (min)</span><input id="f_dur" type="number" min="0" step="${MODE==="book"?1:5}" value="${it.duree==null?"":esc(it.duree)}"></label>
+  <label id="durw"><span id="durl">Durée (min)</span><input id="f_dur" type="number" min="0" step="${T().step}" value="${it.duree==null?"":esc(it.duree)}"></label>
   <button type="button" class="tgt" id="tgb" data-act="tgt">${esc(tgLabel(it.tags||[],false))}</button><div id="tgbox" hidden><label>Tags (séparés par des virgules)<input id="f_tags" value="${esc((it.tags||[]).join(", "))}" placeholder="${T().tagPh}" autocomplete="off"></label><div class="tp" id="tagpick">${tagChips(it.tags||[])}</div></div>
   <label>Avis<textarea id="f_avis" rows="4">${esc(it.avis)}</textarea></label>
   <div class="acts">${ex?'<button class="btn dng" data-act="rm" style="margin-right:auto">Supprimer</button>':""}<button class="btn" data-act="close">Annuler</button><button class="btn pri" data-act="save">Enregistrer</button></div></div>`;
@@ -462,18 +496,20 @@ function togglePk(){
   if(!p.hidden){if(!p.firstChild){p.innerHTML='<input id="pkq" placeholder="Rechercher : voiture, fantôme, cœur…" autocomplete="off"><div class="pkt" id="pkt"></div><div class="pkg" id="pkg"></div>';$("#pkq").oninput=()=>pkDraw()}pkDraw();$("#pkq").focus()}
 }
 const TL={
-film:{types:["Film","Série TV"],typeChips:[["","Tout"],["Film","Films"],["Série TV","Séries"]],typeAll:"Films et séries",unit:"titre",doneW:"vu",todoTab:"À voir",todoWord:"à voir",welcome:"Ajoute ton premier film ou ta première série, ou restaure une sauvegarde.",addBtn:"+ Ajouter un titre",agent:"Plateforme",agents:"Toutes plateformes",todoPh:"Un titre à voir…",todoEmpty:"Ta liste est vide. Ajoute ce que tu veux regarder.",todoFilt:"Aucun titre ne correspond. Le filtre de durée écarte les titres sans durée renseignée.",pickLead:"Ce soir :",seenBtn:"J’ai vu",noEmoji:"🎞\ufe0f",emojiPh:"🎬",posterPick:"Choisir une affiche…",posterRm:"Retirer l’affiche",posterOn:"Affiche ajoutée : pense à enregistrer.",posterOff:"Affiche retirée : pense à enregistrer.",posterRO:"L’ajout d’affiche est réservé aux éditeurs.",pfPh:"Choisir ci-dessous ou saisir…",durPh:"min",durTitle:"Durée en minutes (durée totale pour une série, facultatif)",durOpts:[["","Toute durée"],["90","1h30 max"],["120","2h max"]],durSfx:" min",tagPh:"Horreur, En famille…",noYear:"Aucun titre vu avec une date de fin. Renseigne « Terminé le » dans les fiches pour voir ton bilan."},
-book:{types:["Roman","BD / Manga","Essai","Autre"],typeChips:[["","Tout"],["Roman","Romans"],["BD / Manga","BD & manga"],["Essai","Essais"],["Autre","Autres"]],typeAll:"Tous les types",unit:"livre",doneW:"lu",todoTab:"À lire",todoWord:"à lire",welcome:"Ajoute ton premier livre, ou restaure une sauvegarde.",addBtn:"+ Ajouter un livre",agent:"Auteur",agents:"Tous les auteurs",todoPh:"Un livre à lire…",todoEmpty:"Ta pile à lire est vide. Ajoute les livres que tu veux lire.",todoFilt:"Aucun livre ne correspond. Le filtre de longueur écarte les livres sans nombre de pages.",pickLead:"Prochaine lecture :",seenBtn:"J’ai lu",noEmoji:"📖",emojiPh:"📖",posterPick:"Choisir une couverture…",posterRm:"Retirer la couverture",posterOn:"Couverture ajoutée : pense à enregistrer.",posterOff:"Couverture retirée : pense à enregistrer.",posterRO:"L’ajout de couverture est réservé aux éditeurs.",pfPh:"Saisir un auteur ou en choisir un…",durPh:"pages",durTitle:"Nombre de pages (facultatif)",durOpts:[["","Toute longueur"],["200","200 pages max"],["400","400 pages max"]],durSfx:" p.",tagPh:"Polar, Classique…",noYear:"Aucun livre lu avec une date de fin. Renseigne « Terminé le » dans les fiches pour voir ton bilan."}
+film:{kind:"film",ttl:["Seen","List"],types:["Film","Série TV"],typeChips:[["","Tout"],["Film","Films"],["Série TV","Séries"]],typeAll:"Films et séries",typeLbl:"Type",unit:"titre",unitP:"titres",doneW:"vu",todoTab:"À voir",todoWord:"à voir",welcome:"Ajoute ton premier film ou ta première série, ou restaure une sauvegarde.",addBtn:"+ Ajouter un titre",agent:"Plateforme",agents:"Toutes plateformes",todoPh:"Un titre à voir…",todoEmpty:"Ta liste est vide. Ajoute ce que tu veux regarder.",todoFilt:"Aucun titre ne correspond. Le filtre de durée écarte les titres sans durée renseignée.",pickLead:"Ce soir :",seenBtn:"J’ai vu",noEmoji:"🎞\ufe0f",emojiPh:"🎬",posterPick:"Choisir une affiche…",posterRm:"Retirer l’affiche",posterOn:"Affiche ajoutée : pense à enregistrer.",posterOff:"Affiche retirée : pense à enregistrer.",posterRO:"L’ajout d’affiche est réservé aux éditeurs.",pfPh:"Choisir ci-dessous ou saisir…",durPh:"min",durTitle:"Durée en minutes (durée totale pour une série, facultatif)",durOpts:[["","Toute durée"],["90","1h30 max"],["120","2h max"]],durSfx:" min",step:5,tagPh:"Horreur, En famille…",noYear:"Aucun titre vu avec une date de fin. Renseigne « Terminé le » dans les fiches pour voir ton bilan.",perMonth:"Titres par mois",measNote:"Durée renseignée",csvHead:"Nom,Type,Statut,Note sur 10,Plateforme,Avis,Terminé le,Emoji,Durée (min),Tags,Revu",csvName:"seen-list.csv"},
+book:{kind:"book",ttl:["Read","List"],types:["Roman","BD / Manga","Essai","Autre"],typeChips:[["","Tout"],["Roman","Romans"],["BD / Manga","BD & manga"],["Essai","Essais"],["Autre","Autres"]],typeAll:"Tous les types",typeLbl:"Type",unit:"livre",unitP:"livres",doneW:"lu",todoTab:"À lire",todoWord:"à lire",welcome:"Ajoute ton premier livre, ou restaure une sauvegarde.",addBtn:"+ Ajouter un livre",agent:"Auteur",agents:"Tous les auteurs",todoPh:"Un livre à lire…",todoEmpty:"Ta pile à lire est vide. Ajoute les livres que tu veux lire.",todoFilt:"Aucun livre ne correspond. Le filtre de longueur écarte les livres sans nombre de pages.",pickLead:"Prochaine lecture :",seenBtn:"J’ai lu",noEmoji:"📖",emojiPh:"📖",posterPick:"Choisir une couverture…",posterRm:"Retirer la couverture",posterOn:"Couverture ajoutée : pense à enregistrer.",posterOff:"Couverture retirée : pense à enregistrer.",posterRO:"L’ajout de couverture est réservé aux éditeurs.",pfPh:"Saisir un auteur ou en choisir un…",durPh:"pages",durTitle:"Nombre de pages (facultatif)",durLbl:"Nombre de pages",durOpts:[["","Toute longueur"],["200","200 pages max"],["400","400 pages max"]],durSfx:" p.",step:1,tagPh:"Polar, Classique…",noYear:"Aucun livre lu avec une date de fin. Renseigne « Terminé le » dans les fiches pour voir ton bilan.",perMonth:"Livres par mois",measNote:"Nombre de pages renseigné",kMeas:"pages lues",sDone:"lus",sMeas:"pages lues",sAvg:"pages par livre",sTodo:"à lire",sByType:"Pages par type",sAgents:"Auteurs les plus lus",sNone:"Renseigne le nombre de pages dans les fiches pour voir tes statistiques de lecture.",mUnit:" pages",mShort:" p.",csvHead:"Titre,Type,Statut,Note sur 10,Auteur,Avis,Terminé le,Emoji,Pages,Tags",csvName:"read-list.csv"},
+game:{kind:"game",ttl:["Play","List"],types:["PC","PlayStation","Xbox","Switch","Mobile","Autre"],typeChips:[["","Tout"],["PC","PC"],["PlayStation","PlayStation"],["Xbox","Xbox"],["Switch","Switch"],["Mobile","Mobile"],["Autre","Autres"]],typeAll:"Toutes plateformes",typeLbl:"Plateforme",unit:"jeu",unitP:"jeux",doneW:"joué",todoTab:"À jouer",todoWord:"à jouer",welcome:"Ajoute ton premier jeu, ou restaure une sauvegarde.",addBtn:"+ Ajouter un jeu",agent:"Studio",agents:"Tous les studios",todoPh:"Un jeu à jouer…",todoEmpty:"Ta liste d’envies est vide. Ajoute les jeux que tu veux jouer.",todoFilt:"Aucun jeu ne correspond. Le filtre de durée écarte les jeux sans temps de jeu renseigné.",pickLead:"Prochaine partie :",seenBtn:"J’ai joué",noEmoji:"🎮",emojiPh:"🎮",posterPick:"Choisir une jaquette…",posterRm:"Retirer la jaquette",posterOn:"Jaquette ajoutée : pense à enregistrer.",posterOff:"Jaquette retirée : pense à enregistrer.",posterRO:"L’ajout de jaquette est réservé aux éditeurs.",pfPh:"Saisir un studio ou en choisir un…",durPh:"heures",durTitle:"Temps de jeu en heures (facultatif)",durLbl:"Temps de jeu (heures)",durOpts:[["","Toute durée"],["10","10 h max"],["30","30 h max"]],durSfx:" h",step:0.5,tagPh:"RPG, Indé…",noYear:"Aucun jeu terminé avec une date de fin. Renseigne « Terminé le » dans les fiches pour voir ton bilan.",perMonth:"Jeux par mois",measNote:"Temps de jeu renseigné",kMeas:"heures jouées",sDone:"terminés",sMeas:"heures jouées",sAvg:"heures par jeu",sTodo:"à jouer",sByType:"Heures par plateforme",sAgents:"Studios les plus joués",sNone:"Renseigne le temps de jeu dans les fiches pour voir tes statistiques.",mUnit:" h",mShort:" h",csvHead:"Titre,Plateforme,Statut,Note sur 10,Studio,Avis,Terminé le,Emoji,Heures,Tags",csvName:"play-list.csv"}
 };
 const T=()=>TL[MODE],NOE=()=>T().noEmoji;
 let busy=false;
 function modeSync(){
-  const b=MODE==="book";document.documentElement.dataset.mode=MODE;
-  $("#ttl").innerHTML=b?"Read <span>List</span>":"Seen <span>List</span>";
-  const m=$("#mdb");m.querySelector(".mi").textContent=b?"🎬":"📚";m.querySelector(".mt").textContent=b?"Films & séries":"Mode livres";m.title=b?"Revenir aux films et séries":"Passer aux livres";m.setAttribute("aria-label",m.title);try{m.classList.toggle("new",localStorage.getItem("seenlist.modeUsed")!=="1")}catch(e){}
-  document.title=b?"Read List":"Seen List";
-  const t=document.querySelector("nav [data-v=todo]");if(t)t.textContent=T().todoTab;
-  $("#cvfab").hidden=b;if(b&&!$("#cvp").hidden)togCv();
+  const U=T();document.documentElement.dataset.mode=MODE;
+  $("#ttl").innerHTML=U.ttl[0]+" <span>"+U.ttl[1]+"</span>";
+  document.querySelectorAll("#msw [data-m]").forEach(b=>{const on=b.dataset.m===MODE;b.classList.toggle("on",on);b.setAttribute("aria-pressed",String(on))});
+  try{$("#msw").classList.toggle("new",localStorage.getItem("seenlist.modeUsed")!=="1")}catch(e){}
+  document.title=U.ttl[0]+" "+U.ttl[1];
+  const t=document.querySelector("nav [data-v=todo]");if(t)t.textContent=U.todoTab;
+  const nf=MODE!=="film";$("#cvfab").hidden=nf;if(nf&&!$("#cvp").hidden)togCv();
 }
 function setMode(m){
   MODE=m;items=DATA[m];F={q:"",type:"",pf:"",sort:F.sort,tag:""};TF={type:"",pf:"",dur:"",tag:""};pick=null;BY=null;
@@ -506,11 +542,19 @@ function clap(swap){
   document.body.append(fx);
   runFx(fx,swap,750,1800);
 }
-function switchMode(){
-  try{localStorage.setItem("seenlist.modeUsed","1")}catch(e){}$("#mdb").classList.remove("new");modal.hidden=true;if(FX)endFx();
-  const to=MODE==="film"?"book":"film";
+const PADSVG='<svg viewBox="0 0 400 270" xmlns="http://www.w3.org/2000/svg"><path class="pbody" d="M118 56C76 56 44 96 32 172C24 226 42 250 70 250C96 250 108 224 134 198L266 198C292 224 304 250 330 250C358 250 376 226 368 172C356 96 324 56 282 56Z"/><rect class="pbump" x="92" y="40" width="78" height="18" rx="9"/><rect class="pbump" x="230" y="40" width="78" height="18" rx="9"/><g class="dpad"><rect x="86" y="115" width="52" height="18" rx="5"/><rect x="103" y="98" width="18" height="52" rx="5"/></g><circle class="stk" cx="152" cy="172" r="23"/><circle class="stk2" cx="152" cy="172" r="13"/><circle class="stk" cx="248" cy="172" r="23"/><circle class="stk2 s2" cx="248" cy="172" r="13"/><rect class="mid" x="171" y="104" width="22" height="10" rx="5"/><rect class="mid start" x="207" y="104" width="22" height="10" rx="5"/><circle class="bY" cx="288" cy="94" r="14"/><circle class="bA" cx="288" cy="138" r="14"/><circle class="bX" cx="266" cy="116" r="14"/><circle class="bB" cx="310" cy="116" r="14"/></svg>';
+function pad(swap){
+  const fx=document.createElement("div");fx.id="padfx";fx.setAttribute("aria-hidden","true");
+  fx.innerHTML='<div class="pbg"></div><div class="pad">'+PADSVG+'</div><div class="flash"></div>';
+  document.body.append(fx);runFx(fx,swap,960,1850);
+  try{if(navigator.vibrate)navigator.vibrate([18,60,26])}catch(e){}
+}
+function switchMode(to){
+  if(!to)return;
+  try{localStorage.setItem("seenlist.modeUsed","1")}catch(e){}$("#msw").classList.remove("new");modal.hidden=true;if(FX)endFx();
+  if(to===MODE)return;
   if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches){setMode(to);return}
-  if(to==="book")pageTurn(()=>setMode(to));else clap(()=>setMode(to));
+  if(to==="book")pageTurn(()=>setMode(to));else if(to==="game")pad(()=>setMode(to));else clap(()=>setMode(to));
 }
 let DR=null,dragJust=false;
 function dragInit(){
@@ -573,7 +617,7 @@ document.addEventListener("click",e=>{
   else if(a==="ymode"){const d=$("#f_date"),y=$("#f_year");if(y.hidden){const m=/^(\d{4})/.exec(d.value);if(m&&!y.value)y.value=m[1];d.hidden=true;y.hidden=false;b.textContent="Date précise";y.focus();y.select()}else{d.hidden=false;y.hidden=true;b.textContent="Année seulement"}}
   else if(a==="tv"){TV=b.dataset.v;try{localStorage.setItem("seenlist.tview",TV)}catch(x){}renderTodo()}
   else if(a==="rvp"||a==="rvm"){const v=Math.max(0,(+modal.dataset.revu||0)+(a==="rvp"?1:-1));modal.dataset.revu=v;$("#rvn").textContent=rvTxt(v)}
-  else if(a==="mode")switchMode();
+  else if(a==="mode")switchMode(b.dataset.m);
   else if(a==="pfc"){const f=$("#f_pf"),p=b.dataset.p;f.value=f.value.trim().toLowerCase()===p.toLowerCase()?"":p;$("#pfpick").innerHTML=pfChips(f.value)}
   else if(a==="tgt"){const bx=$("#tgbox");bx.hidden=!bx.hidden;tgSync();if(!bx.hidden)$("#f_tags").focus()}
   else if(a==="pup")$("#pfile").click();
