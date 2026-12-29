@@ -285,16 +285,29 @@ async function doExport(){
   const csv="\ufeff"+[U.csvHead].concat(items.map(i=>[i.nom,i.type,i.statut,i.note,i.plateforme,i.avis,i.date,i.emoji,i.duree,(i.tags||[]).join(" | ")].concat(MODE==="film"?[i.revu||0]:[]).map(q).join(","))).join("\r\n");
   saveFile(U.csvName,csv);
 }
+async function posterBlob(id,blobs){
+  try{
+    if(/^u:/.test(id)){if(blobs[id])return blobs[id];const u=POSTERS[id];return u?await (await fetch(u)).blob():null}
+    const url=/^f:/.test(id)?"posters/"+id.slice(2)+".webp":(PLAT&&/^[0-9a-f]{32}$/.test(id)?"/_blob/"+id:null);
+    if(!url)return null;const r=await fetch(url);return r.ok?await r.blob():null;
+  }catch(e){return null}
+}
 async function doExportJson(){
   const mk=a=>a.map(i=>({id:i.id,...strip(i)})),fl=mk(DATA.film),bl=mk(DATA.book),gl=mk(DATA.game),posters={};
-  try{const blobs=Object.fromEntries(await idbAll());for(const i of fl.concat(bl,gl)){if(/^u:/.test(i.poster)&&blobs[i.poster]&&!posters[i.poster])posters[i.poster]=await blobToUrl(blobs[i.poster])}}catch(e){}
-  const data=JSON.stringify({app:"seen-list",version:4,exported:new Date().toISOString(),items:fl,books:bl,games:gl,posters},null,1);
-  if(await saveFile("seen-list-sauvegarde-"+new Date().toISOString().slice(0,10)+".json",data)){sv("vt_backup",new Date().toISOString());if($("#bk"))$("#bk").textContent=bkText()}
+  const ids=[...new Set(fl.concat(bl,gl).map(i=>i.poster).filter(Boolean))];let miss=0,blobs={};
+  try{blobs=Object.fromEntries(await idbAll())}catch(e){}
+  if(ids.length)toast("Préparation de la sauvegarde : "+ids.length+" visuel"+(ids.length>1?"s":"")+"…");
+  for(const id of ids){const b=await posterBlob(id,blobs);if(b){try{posters[id]=await blobToUrl(b)}catch(e){miss++}}else miss++}
+  const data=JSON.stringify({app:"seen-list",version:5,exported:new Date().toISOString(),items:fl,books:bl,games:gl,posters},null,1);
+  if(await saveFile("seen-list-sauvegarde-"+new Date().toISOString().slice(0,10)+".json",data)){
+    sv("vt_backup",new Date().toISOString());if($("#bk"))$("#bk").textContent=bkText();
+    const n=ids.length-miss;setTimeout(()=>toast("Sauvegarde prête : "+n+" visuel"+(n>1?"s":"")+" inclus"+(miss?" ("+miss+" introuvable"+(miss>1?"s":"")+")":"")),500);
+  }
 }
 const cleanItem=(o,m)=>{
   if(!o||typeof o!=="object"||typeof o.nom!=="string"||!o.nom.trim())return null;
   const n=parseFloat(o.note),d=parseFloat(o.duree),ty=TL[m||"film"].types;
-  return{id:/^[A-Za-z0-9_-]{1,60}$/.test(o.id||"")?o.id:"i"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),nom:o.nom.trim().slice(0,200),type:ty.includes(o.type)?o.type:ty[0],statut:ST.includes(o.statut)?o.statut:"Terminé",note:isNaN(n)?null:Math.min(10,Math.max(0,n)),plateforme:String(o.plateforme||"").slice(0,60),avis:String(o.avis||"").slice(0,5000),date:/^\d{4}(-\d{2}-\d{2})?$/.test(o.date||"")?o.date:"",ts:+o.ts||Date.now(),emoji:String(o.emoji||"").slice(0,16),duree:isNaN(d)||d<0?null:d,tags:Array.isArray(o.tags)?parseTags(o.tags.map(String).join(",")):[],poster:/^(f|u):[A-Za-z0-9_-]{1,60}$/.test(o.poster||"")?o.poster:(PLAT&&/^[0-9a-f]{32}$/.test(o.poster||"")?o.poster:""),ord:isFinite(parseFloat(o.ord))?parseFloat(o.ord):null,revu:o.revu>0?Math.min(999,Math.floor(o.revu)):0};
+  return{id:/^[A-Za-z0-9_-]{1,60}$/.test(o.id||"")?o.id:"i"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),nom:o.nom.trim().slice(0,200),type:ty.includes(o.type)?o.type:ty[0],statut:ST.includes(o.statut)?o.statut:"Terminé",note:isNaN(n)?null:Math.min(10,Math.max(0,n)),plateforme:String(o.plateforme||"").slice(0,60),avis:String(o.avis||"").slice(0,5000),date:/^\d{4}(-\d{2}-\d{2})?$/.test(o.date||"")?o.date:"",ts:+o.ts||Date.now(),emoji:String(o.emoji||"").slice(0,16),duree:isNaN(d)||d<0?null:d,tags:Array.isArray(o.tags)?parseTags(o.tags.map(String).join(",")):[],poster:/^((f|u):[A-Za-z0-9_-]{1,60}|[0-9a-f]{32})$/.test(o.poster||"")?o.poster:"",ord:isFinite(parseFloat(o.ord))?parseFloat(o.ord):null,revu:o.revu>0?Math.min(999,Math.floor(o.revu)):0};
 };
 let PEND=null;
 function onImpFile(e){
@@ -307,22 +320,39 @@ function onImpFile(e){
     const tot=lf.length+lb.length+lg.length;if(!tot)throw 0;
     const dup=[["film",lf],["book",lb],["game",lg]].reduce((s,[m,l])=>{const ex=new Set(DATA[m].map(i=>i.id));return s+l.filter(i=>ex.has(i.id)).length},0),nw=tot-dup;
     PEND={film:lf,book:lb,game:lg};PENDP=!arr&&j.posters&&typeof j.posters==="object"?j.posters:{};
-    modal.innerHTML=`<div class="dlg"><h3 style="margin:0">Importer une sauvegarde</h3><p style="margin:0">${lf.length} film${lf.length>1?"s":""}/série${lf.length>1?"s":""}, ${lb.length} livre${lb.length>1?"s":""} et ${lg.length} jeu${lg.length>1?"x":""} trouvé${tot>1?"s":""} : ${nw} nouveau${nw>1?"x":""}, ${dup} déjà présent${dup>1?"s":""} (même identifiant).</p><div class="acts" style="flex-wrap:wrap"><button class="btn" data-act="close">Annuler</button><button class="btn" data-act="impnew">Ajouter les nouveaux</button><button class="btn pri" data-act="impall">Tout importer (remplace les doublons)</button></div></div>`;
+    const np=Object.keys(PENDP).length;
+    modal.innerHTML=`<div class="dlg"><h3 style="margin:0">Importer une sauvegarde</h3><p style="margin:0">${lf.length} film${lf.length>1?"s":""}/série${lf.length>1?"s":""}, ${lb.length} livre${lb.length>1?"s":""} et ${lg.length} jeu${lg.length>1?"x":""} trouvé${tot>1?"s":""} : ${nw} nouveau${nw>1?"x":""}, ${dup} déjà présent${dup>1?"s":""} (même identifiant).${np?` ${np} visuel${np>1?"s":""} inclus.`:""}</p><div class="acts" style="flex-wrap:wrap"><button class="btn" data-act="close">Annuler</button><button class="btn" data-act="impnew">Ajouter les nouveaux</button><button class="btn pri" data-act="impall">Tout importer (remplace les doublons)</button></div></div>`;
     modal.hidden=false;
   }catch(x){toast("Fichier non reconnu : choisis une sauvegarde JSON de Seen List")}};
   r.readAsText(f);
 }
+async function restorePoster(i,pp,remap){
+  const p=i.poster;if(!p)return;
+  if(remap[p]!==undefined){i.poster=remap[p];return}
+  const du=pp[p],has=typeof du==="string"&&du.startsWith("data:image/");let out="";
+  try{
+    if(/^u:/.test(p)&&POSTERS[p])out=p;
+    else if(PLAT&&/^[0-9a-f]{32}$/.test(p)&&await fetch("/_blob/"+p).then(r=>r.ok,()=>false))out=p;
+    else if(has){
+      const bl=await (await fetch(du)).blob();
+      if(PLAT&&ASSETS&&ASSETS!==LOCAL_ASSETS)out=(await ASSETS.upload(bl)).id;
+      else if(!PLAT||ASSETS===LOCAL_ASSETS){const id=/^u:/.test(p)?p:"u:"+Date.now().toString(36)+Math.random().toString(36).slice(2,8);await idbPut(id,bl);POSTERS[id]=URL.createObjectURL(bl);out=id}
+    }
+  }catch(e){out=""}
+  remap[p]=out;i.poster=out;
+}
 async function runImport(all){
-  const P=PEND||{film:[],book:[],game:[]},pp=PENDP||{},jobs=[];let total=0;PEND=null;PENDP={};modal.hidden=true;
+  const P=PEND||{film:[],book:[],game:[]},pp=PENDP||{},jobs=[],remap={};let total=0,nv=0;PEND=null;PENDP={};modal.hidden=true;
+  if(Object.keys(pp).length)toast("Restauration des visuels…");
   for(const m of ["film","book","game"]){
     const ex=new Set(DATA[m].map(i=>i.id)),l=(P[m]||[]).filter(i=>all||!ex.has(i.id));
-    for(const i of l){if(/^u:/.test(i.poster)&&!POSTERS[i.poster]){const du=pp[i.poster];if(typeof du==="string"&&du.startsWith("data:image/")){try{const bl=await (await fetch(du)).blob();await idbPut(i.poster,bl);POSTERS[i.poster]=URL.createObjectURL(bl)}catch(e){i.poster=""}}else i.poster=""}}
+    for(const i of l){if(i.poster)nv++;await restorePoster(i,pp,remap)}
     l.forEach(i=>{const k=DATA[m].findIndex(x=>x.id===i.id);if(k<0)DATA[m].push(i);else DATA[m][k]=i});
     jobs.push([m,l]);total+=l.length;
   }
   if(!total){toast("Rien à importer");return}
   items=DATA[MODE];render();
-  if(db){toast("Import en cours…");try{for(const [m,l] of jobs)for(let k=0;k<l.length;k+=15)await Promise.all(l.slice(k,k+15).map(i=>db.doc(MODES[m].col+"/"+i.id).set(strip(i))));toast(total+" élément"+(total>1?"s":"")+" importé"+(total>1?"s":""))}catch(e){toast("Import interrompu, relance-le")}}
+  if(db){toast("Import en cours…");try{for(const [m,l] of jobs)for(let k=0;k<l.length;k+=15)await Promise.all(l.slice(k,k+15).map(i=>db.doc(MODES[m].col+"/"+i.id).set(strip(i))));toast(total+" élément"+(total>1?"s":"")+" importé"+(total>1?"s":"")+(nv?", visuels restaurés":""))}catch(e){toast("Import interrompu, relance-le")}}
   else toast("Importé (aperçu, non enregistré)");
 }
 function list(){
@@ -365,7 +395,7 @@ function renderLib(){
   <select id="pf"><option value="">${T().agents}</option>${pfs.map(p=>`<option ${F.pf===p?"selected":""}>${esc(p)}</option>`).join("")}</select>
   ${tagCounts(items.filter(i=>i.statut!=="À voir")).length?`<select id="tg"><option value="">Tous les tags</option>${tagCounts(items.filter(i=>i.statut!=="À voir")).map(t=>`<option value="${esc(t[0])}" ${F.tag===t[0]?"selected":""}>${esc(t[0])} (${t[1]})</option>`).join("")}</select>`:""}<select id="so">${[["date","Plus récents"],["note","Meilleures notes"],["nom","A → Z"],["ts","Derniers ajoutés"]].map(o=>`<option value="${o[0]}" ${F.sort===o[0]?"selected":""}>${o[1]}</option>`).join("")}</select><div class="chips"><button class="chip ${LV==="grid"?"on":""}" data-act="vw" data-v="grid" title="Grille" aria-label="Grille">▦</button><button class="chip ${LV==="list"?"on":""}" data-act="vw" data-v="list" title="Liste compacte" aria-label="Liste compacte">☰</button></div></div>
   <div class="mu" id="cnt" style="margin-bottom:10px"></div><div class="grid" id="grid"></div>
-  <div class="panel" style="margin-top:28px"><h3>Sauvegarde</h3><p class="mu" style="margin:0 0 12px">Tes données sont enregistrées dans ce navigateur, sur cet appareil uniquement : fais une sauvegarde JSON de temps en temps (elle inclut les affiches que tu as ajoutées). <span id="bk">${bkText()}</span></p><div class="bar" style="margin:0"><button class="btn pri" data-act="expj">Exporter (JSON)</button><button class="btn" data-act="exp">Exporter (CSV)</button><button class="btn" data-act="impfile">Importer une sauvegarde…</button></div></div>`;
+  <div class="panel" style="margin-top:28px"><h3>Sauvegarde</h3><p class="mu" style="margin:0 0 12px">Tes données sont enregistrées dans ce navigateur, sur cet appareil uniquement : fais une sauvegarde complète de temps en temps. Elle inclut les affiches, couvertures et jaquettes, et peut être importée sur un autre appareil ou sur le site. <span id="bk">${bkText()}</span></p><div class="bar" style="margin:0"><button class="btn pri" data-act="expj">Sauvegarde complète (avec visuels)</button><button class="btn" data-act="exp">Exporter (CSV)</button><button class="btn" data-act="impfile">Importer une sauvegarde…</button></div></div>`;
   $("#q").oninput=e=>{F.q=e.target.value;drawGrid()};
   $("#pf").onchange=e=>{F.pf=e.target.value;drawGrid()};if($("#tg"))$("#tg").onchange=e=>{F.tag=e.target.value;drawGrid()};$("#so").onchange=e=>{F.sort=e.target.value;drawGrid()};
   drawGrid();
